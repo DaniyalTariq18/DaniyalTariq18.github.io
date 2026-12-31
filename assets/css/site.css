@@ -1,0 +1,436 @@
+:root {
+  --bg: #f6f1ff;
+  --bg-2: #fff4f8;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --text: #1c1430;
+  --muted: #5b5174;
+  --line: rgba(92, 64, 150, 0.14);
+  --violet: #7c3aed;
+  --violet-deep: #5b21b6;
+  --pink: #e84d86;
+  --gold: #c98912;
+  --shadow: 0 18px 50px rgba(90, 50, 180, 0.12);
+  --radius: 24px;
+  --max: 1120px;
+  --header-h: 72px;
+  --focus: 0 0 0 3px rgba(124, 58, 237, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #120c1d;
+    --bg-2: #1a1024;
+    --surface: rgba(34, 24, 52, 0.9);
+    --surface-solid: #221834;
+    --text: #f6f0ff;
+    --muted: #c3b6dc;
+    --line: rgba(214, 196, 255, 0.14);
+    --violet: #c4b5fd;
+    --violet-deep: #ddd6fe;
+    --pink: #fb7185;
+    --gold: #fbbf24;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    --focus: 0 0 0 3px rgba(196, 181, 253, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(124, 58, 237, 0.18), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(232, 77, 134, 0.16), transparent 50%),
+    linear-gradient(165deg, var(--bg), var(--bg-2));
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--violet-deep); }
+a:hover { color: var(--pink); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 10px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 100;
+  background: var(--surface-solid);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.skip-link:focus { top: 12px; }
+
+.wrap {
+  width: min(calc(100% - 32px), var(--max));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7c5cff, #ff5c8a);
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.28);
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 650;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.hero {
+  padding: 56px 0 28px;
+}
+
+.hero-grid,
+.split {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--violet-deep);
+  font-size: 0.86rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 { letter-spacing: -0.04em; line-height: 1.15; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin: 0 0 16px; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+
+.lede {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 750;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(135deg, #7c5cff, #ff5c8a);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25);
+}
+
+.btn-primary:hover { color: white; filter: brightness(1.05); }
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.btn-soon {
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  cursor: default;
+}
+
+.hero-visual,
+.phone-frame {
+  justify-self: center;
+}
+
+.hero-visual img,
+.app-icon {
+  width: min(280px, 70vw);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+
+.section { padding: 28px 0 48px; }
+.section-head { margin-bottom: 22px; max-width: 42rem; }
+.section-head p { color: var(--muted); margin: 0; }
+
+.grid-3,
+.grid-2,
+.app-grid,
+.price-grid,
+.feature-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card,
+.app-card,
+.feature,
+.price-card,
+.faq details,
+.legal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card,
+.feature,
+.price-card { padding: 22px; }
+
+.card p,
+.feature p,
+.price-card p,
+.app-card p { color: var(--muted); margin: 0; }
+
+.app-card {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+
+.app-card-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.app-card img.icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+
+.app-card > img {
+  width: min(240px, 70%);
+  justify-self: center;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--violet) 12%, transparent);
+  color: var(--violet-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(180px, 220px);
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 2px 18px;
+  scroll-snap-type: x mandatory;
+}
+
+.shot {
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--surface-solid);
+}
+
+.shot figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.price-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 8px 0;
+}
+
+.faq { display: grid; gap: 12px; }
+
+.faq details { padding: 4px 18px; }
+.faq summary {
+  cursor: pointer;
+  font-weight: 750;
+  padding: 14px 0;
+}
+.faq details p { color: var(--muted); margin: 0 0 16px; }
+
+.legal-main { padding: 36px 0 56px; }
+.legal-card {
+  padding: 28px 22px;
+}
+.legal-card h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.legal-card h2 { font-size: 1.2rem; margin-top: 28px; }
+.legal-card .muted { color: var(--muted); }
+.legal-card ul { padding-left: 1.2rem; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  color: var(--muted);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.footer-links a { text-decoration: none; font-weight: 650; }
+
+.contact-list { padding-left: 18px; }
+.contact-list li { margin: 6px 0; }
+
+@media (min-width: 760px) {
+  .hero-grid,
+  .split,
+  .app-card { grid-template-columns: 1.2fr 0.8fr; }
+  .app-card { align-items: center; }
+  .grid-3,
+  .feature-grid { grid-template-columns: repeat(3, 1fr); }
+  .grid-2,
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
+  .legal-card { padding: 40px; }
+}
+
+@media (max-width: 759px) {
+  .nav-toggle { display: inline-flex; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: calc(var(--header-h) + 8px);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .site-nav.is-open { display: flex; }
+  .hero { padding-top: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
